@@ -1,29 +1,36 @@
 import { Router } from "express";
-import { GoogleGenAI } from "@google/genai";
+import Groq from "groq-sdk"; // Import Groq instead of Google
 
 export const aiRouter = Router();
-const ai = new GoogleGenAI({
-  apiKey: process.env.GOOGLE_API_KEY,});
+
+// Initialize Groq with your API Key
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY, 
+});
 
 aiRouter.post("/chat", async (req, res) => {
   try {
     const { message, context } = req.body;
 
     const systemPrompt = `You are an AI assistant for a Smart Classroom Scheduler application. 
-You help users with scheduling questions.
+    Current context: ${JSON.stringify(context || {})}
+    Provide helpful responses about scheduling and timetable management.`;
 
-Current context: ${JSON.stringify(context || {})}
-
-Provide helpful, accurate responses about scheduling, timetable management, and educational administration.`;
-
-    const { text } = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
-      contents: [`${systemPrompt}\nUser: ${message}\nAI:`],
+    // Correct Groq SDK syntax
+    const chatCompletion = await groq.chat.completions.create({
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: message },
+      ],
+      model: "llama-3.1-8b-instant", // This works on Groq
     });
 
-    res.json({ response: text });
+    // Extract the text correctly from the Groq response object
+    const responseText = chatCompletion.choices[0]?.message?.content || "";
+
+    res.json({ response: responseText });
   } catch (error) {
-    console.error("AI Chat error:", error);
+    console.error("Groq AI Chat error:", error);
     res.status(500).json({ error: "Failed to process AI request" });
   }
 });

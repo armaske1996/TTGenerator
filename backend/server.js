@@ -1,5 +1,5 @@
-import express from "express";
 import dotenv from "dotenv";
+import express from "express";
 import dbConnect from "./utils/dbConnect.js";
 import cors from "cors";
 
@@ -9,6 +9,7 @@ import { roomsRouter, } from "./routes/roomsRoute.js";
 import { timetablesRouter, } from "./routes/timetableRoute.js";
 import { aiRouter, } from "./routes/aiRoute.js";
 import { notificationsRouter, } from "./routes/notificationsRoute.js";
+
 
 dotenv.config({ quiet: true });
 

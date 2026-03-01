@@ -6,6 +6,7 @@ import FacultyPage from "./pages/Faculty"
 import RoomPage from "./pages/Rooms"
 import TimetablePage from "./pages/Timetable"
 import NotificationsPage from "./pages/Notifications"
+import GenerateTimetable from "./pages/GenerateTimetable";
 function App() {
  
 
@@ -16,9 +17,10 @@ function App() {
    <Route path="/" element={<Dashboard />} />
    <Route path="/courses" element={<CoursesPage />} />
    <Route path="/faculty" element={<FacultyPage />} />
-   <Route path="/rooms" element={<RoomPage />} />
+   <Route path="/Rooms" element={<RoomPage />} />
    <Route path="/timetables" element={<TimetablePage />} />
    <Route path="/notifications" element={<NotificationsPage />} />
+   <Route path="/timetables/generate" element={<GenerateTimetable />} />
    </Routes>
    </Router>  
     

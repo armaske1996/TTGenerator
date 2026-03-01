@@ -302,13 +302,13 @@ export default function Dashboard() {
                 </Button>
               </Link>
               <Link to="/timetables/generate">
-                <Button
+                {/* <Button
                   variant="outline"
                   className="border-slate-600/50 bg-slate-800/30 backdrop-blur-sm hover:bg-slate-700/40 text-slate-200 hover:border-slate-500/50 shadow-md hover:shadow-lg transition-all duration-300 px-6 py-3"
                 >
                   <Sparkles className="h-5 w-5 mr-2" />
                   Generate New
-                </Button>
+                </Button> */}
               </Link>
             </div>
           </div>
